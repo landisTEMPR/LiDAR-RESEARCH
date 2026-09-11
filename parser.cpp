@@ -60,3 +60,9 @@ bool Parser::parseHeader(std::ifstream& file)
   return false;
 }
 
+
+bool Parser::parseVertices(std::ifstream& file)
+{
+  std::string
+}
+
