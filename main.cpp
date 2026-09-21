@@ -23,6 +23,15 @@ int main()
   }
   std::cout << green << "[ SUCCESS ] " << reset << file << " parsed successfully! " << std::endl;
 
+	const auto &verts = parser.getVertices();
+	std::cout << "Parsed " << verts.size() << " vertices" << std::endl;
+	for (size_t i = 0; i < std::min<size_t>(5, verts.size()); ++i)
+	{
+		std::cout << verts[i].x << ", " << verts[i].y << ", " << verts[i].z
+			<< " | rgb(" << (int)verts[i].r << "," << (int)verts[i].g 
+			<< "," << (int)verts[i].b << ")" << std::endl;
+	}
+
 
   return 0;
 }

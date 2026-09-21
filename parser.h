@@ -6,6 +6,14 @@
 #include <vector>
 #include <fstream> 
 
+enum class PlyFormat 
+{
+	Unknown, 
+	Ascii,
+	BinaryLittleEndian,
+	BinaryBigEndian
+};
+
 struct PlyProperty
 {
   std::string type;                       // "float", "uchar"
@@ -34,10 +42,12 @@ public:
                                                     // getVertices() is called.
 private:
   bool parseHeader(std::ifstream& file);
-  bool parseVertices(std::ifstream& file);
+	bool parseVerticesAscii(std::ifstream& file);
+	bool parseVerticesBinary(std::ifstream& file);
 
-  std::vector<PlyElement> m_elements; 
-  std::vector<Vertex> m_vertices;
+	std::vector<PlyElement> m_elements;
+	std::vector<Vertex> m_vertices;
+	PlyFormat m_format = PlyFormat::Unknown;
 };
 
 #endif
